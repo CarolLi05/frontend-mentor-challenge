@@ -155,7 +155,7 @@ $grid-cols: (1, 2, 3, 4, 5, 6, 12);
 }
 
 
-// Grid Column Span Classes (響應式)
+// Grid Column Span Classes
 $col-spans: (1, 2, 3, 4, 5, 6, 12);
 
 @each $span in $col-spans {
@@ -184,7 +184,7 @@ $col-spans: (1, 2, 3, 4, 5, 6, 12);
   }
 }
 
-// 8. Gap Classes (響應式)
+// Gap
 @each $size, $value in $spacers {
   .gap-#{$size} {
     gap: $value;

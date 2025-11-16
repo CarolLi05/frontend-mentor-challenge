@@ -60,12 +60,12 @@ $colors: (
 $spacer: 1rem !default;
 $spacers: (
   0: 0,
-  50:  $spacer * .25,  // 4px
-  100: $spacer * .5,   // 8px
-  200: $spacer * 1,    // 16px
-  300: $spacer * 1.5,  // 24px
-  400: $spacer * 2,    // 32px
-  500: $spacer * 2.5,  // 40px
+  1:  $spacer * .25,  // 4px
+  2:  $spacer * .5,   // 8px
+  4:  $spacer * 1,    // 16px
+  6:  $spacer * 1.5,  // 24px
+  8:  $spacer * 2,    // 32px
+  10: $spacer * 2.5,  // 40px
   35:  35px,
   61:  61px,
   161: 161px
@@ -106,3 +106,13 @@ $text-presets: (
 @import "reset";
 
 
+.card {
+  box-shadow: 40 60 50 -47 rgba($grey-500, 0.24);
+  border-radius: 0.25rem;
+
+  &.-img {
+    width: 28px;
+    height: 28px;
+    border: 2px solid ;
+  }
+}
