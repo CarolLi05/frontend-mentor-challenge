@@ -1,0 +1,498 @@
+// ========== 引入 Sass 模組 (放在最上方) ==========
+@use "sass:map";
+@use "sass:list";
+@use "sass:math";
+@use "sass:color";
+@use "sass:string";
+
+$font-family: "Barlow Semi Condensed", sans-serif;
+
+@font-face {
+  font-family: "Barlow Semi Condensed", sans-serif;
+  src: url("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+}
+
+// ========== Line Heights ==========
+$line-height-110: 1.1 !default;
+$line-height-120: 1.2 !default;
+$line-height-140: 1.4 !default;
+
+// ========== Font Sizes ==========
+$base-font-size: 16px;
+$font-sizes: (
+  1: 20px,
+  2: 13px,
+  3: 11px,
+) !default;
+
+$font-style: normal;
+
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+
+
+$black:      #121212 !default;
+$white:      #FFFFFF !default;
+$dark-blue:  #19202D !default;
+$grey-50:    #F6F5F6 !default;
+$grey-100:   #E7EAEE !default;
+$grey-200:   #CFCFCF !default;
+$grey-400:   #676D7E !default;
+$grey-500:   #48556A !default;
+$purple-50:  #EDE4FF !default;
+$purple-300: #A775F1 !default;
+$purple-500: #733FC8 !default;
+
+$colors: (
+  "black": $black,
+  "white": $white,
+  "dark-blue": $dark-blue,
+  "grey-50": $grey-50,
+  "grey-100": $grey-100,
+  "grey-200": $grey-200,
+  "grey-400": $grey-400,
+  "grey-500": $grey-500,
+  "purple-50": $purple-50,
+  "purple-300": $purple-300,
+  "purple-500": $purple-500,
+);
+
+$spacer: 1rem !default;
+$spacers: (
+  0: 0,
+  50:  $spacer * .25,  // 4px
+  100: $spacer * .5,   // 8px
+  200: $spacer * 1,    // 16px
+  300: $spacer * 1.5,  // 24px
+  400: $spacer * 2,    // 32px
+  500: $spacer * 2.5,  // 40px
+  35:  35px,
+  61:  61px,
+  161: 161px
+) !default;
+
+$text-presets: (
+  1: (
+    font-size: 20px,
+    line-height: 1.2,
+    font-weight: 600,
+    letter-spacing: 0px,
+  ),
+  2: (
+    font-size: 13px,
+    line-height: 1.1,
+    font-weight: 500,
+    letter-spacing: 0px,
+  ),
+  3: (
+    font-size: 13px,
+    line-height: 1.4,
+    font-weight: 500,
+    letter-spacing: 0px,
+  ),
+  4: (
+    font-size: 11px,
+    line-height: 1.1,
+    font-weight: 500,
+    letter-spacing: 0px,
+  ),
+);
+
+// ========== Breakpoints ==========
+$breakpoints: (
+  xs: 0,
+  sm: 375px,
+  md: 768px,
+  lg: 1440px,
+) !default;
+
+// Breakpoint Mixin
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @warn "找不到斷點: #{$breakpoint}. 可用的斷點有: #{map.keys($breakpoints)}";
+  }
+}
+
+// Display
+
+$displays: (
+  flex,
+  inline-flex,
+  grid,
+  inline-grid,
+  block,
+  inline-block,
+  inline,
+  none,
+);
+
+@each $display in $displays {
+  .#{$display} {
+    display: $display;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:#{$display} {
+        display: $display;
+      }
+    }
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.visible {
+  visibility: visible;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+// 3. Flexbox Direction
+$flex-directions: (
+  row: row,
+  row-reverse: row-reverse,
+  col: column,
+  col-reverse: column-reverse,
+);
+
+@each $name, $value in $flex-directions {
+  .flex-#{$name} {
+    flex-direction: $value;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:flex-#{$name} {
+        flex-direction: $value;
+      }
+    }
+  }
+}
+
+$justify-content-values: (
+  start: flex-start,
+  end: flex-end,
+  center: center,
+  between: space-between,
+  around: space-around,
+  evenly: space-evenly,
+);
+
+@each $name, $value in $justify-content-values {
+  .justify-#{$name} {
+    justify-content: $value;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:justify-#{$name} {
+        justify-content: $value;
+      }
+    }
+  }
+}
+
+// Align Items
+$align-items-values: (
+  start: flex-start,
+  end: flex-end,
+  center: center,
+  baseline: baseline,
+  stretch: stretch,
+);
+
+@each $name, $value in $align-items-values {
+  .items-#{$name} {
+    align-items: $value;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:items-#{$name} {
+        align-items: $value;
+      }
+    }
+  }
+}
+
+// Flex Wrap
+$flex-wraps: (
+  wrap: wrap,
+  wrap-reverse: wrap-reverse,
+  nowrap: nowrap,
+);
+
+@each $name, $value in $flex-wraps {
+  .flex-#{$name} {
+    flex-wrap: $value;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:flex-#{$name} {
+        flex-wrap: $value;
+      }
+    }
+  }
+}
+
+
+// Grid Columns Classes (響應式)
+$grid-cols: (1, 2, 3, 4, 5, 6, 12);
+
+@each $cols in $grid-cols {
+  .grid-cols-#{$cols} {
+    grid-template-columns: repeat($cols, minmax(0, 1fr));
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:grid-cols-#{$cols} {
+        grid-template-columns: repeat($cols, minmax(0, 1fr));
+      }
+    }
+  }
+}
+
+.grid-cols-none {
+  grid-template-columns: none;
+}
+
+@each $breakpoint-name, $breakpoint-value in $breakpoints {
+  @include respond-to($breakpoint-name) {
+    .#{$breakpoint-name}\:grid-cols-none {
+      grid-template-columns: none;
+    }
+  }
+}
+
+
+// Grid Column Span Classes (響應式)
+$col-spans: (1, 2, 3, 4, 5, 6, 12);
+
+@each $span in $col-spans {
+  .col-span-#{$span} {
+    grid-column: span $span / span $span;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:col-span-#{$span} {
+        grid-column: span $span / span $span;
+      }
+    }
+  }
+}
+
+.col-span-full {
+  grid-column: 1 / -1;
+}
+
+@each $breakpoint-name, $breakpoint-value in $breakpoints {
+  @include respond-to($breakpoint-name) {
+    .#{$breakpoint-name}\:col-span-full {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+// 8. Gap Classes (響應式)
+@each $size, $value in $spacers {
+  .gap-#{$size} {
+    gap: $value;
+  }
+
+  .gap-x-#{$size} {
+    column-gap: $value;
+  }
+
+  .gap-y-#{$size} {
+    row-gap: $value;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:gap-#{$size} {
+        gap: $value;
+      }
+
+      .#{$breakpoint-name}\:gap-x-#{$size} {
+        column-gap: $value;
+      }
+
+      .#{$breakpoint-name}\:gap-y-#{$size} {
+        row-gap: $value;
+      }
+    }
+  }
+}
+
+
+// ========== Functions ==========
+@function color($color-name) {
+  @return map.get($colors, $color-name);
+}
+
+@function spacing($size) {
+  @return map.get($spacers, $size);
+}
+
+// ========== Classes ==========
+
+// Typography
+@each $preset, $properties in $text-presets {
+  .text-preset-#{$preset} {
+    font-family: $font-family;
+    font-size: map.get($properties, font-size);
+    line-height: map.get($properties, line-height);
+    font-weight: map.get($properties, font-weight);
+    letter-spacing: map.get($properties, letter-spacing);
+    font-style: $font-style;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:text-preset-#{$preset} {
+        font-family: $font-family;
+        font-size: map.get($properties, font-size);
+        line-height: map.get($properties, line-height);
+        font-weight: map.get($properties, font-weight);
+        letter-spacing: map.get($properties, letter-spacing);
+        font-style: $font-style;
+      }
+    }
+  }
+}
+
+// Text
+$text-aligns: (left, center, right, justify);
+
+@each $align in $text-aligns {
+  .text-#{$align} {
+    text-align: $align;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:text-#{$align} {
+        text-align: $align;
+      }
+    }
+  }
+}
+
+
+
+// Color
+@each $name, $value in $colors {
+  .text-#{$name} {
+    color: $value;
+  }
+
+  .bg-#{$name} {
+    background-color: $value;
+  }
+
+  .border-#{$name} {
+    border-color: $value;
+  }
+}
+
+// Spacing
+@each $size, $value in $spacers {
+  .m-#{$size} { margin: $value; }
+  .mt-#{$size} { margin-top: $value; }
+  .mr-#{$size} { margin-right: $value; }
+  .mb-#{$size} { margin-bottom: $value; }
+  .ml-#{$size} { margin-left: $value; }
+  .mx-#{$size} { margin-left: $value; margin-right: $value; }
+  .my-#{$size} { margin-top: $value; margin-bottom: $value; }
+
+  .p-#{$size} { padding: $value; }
+  .pt-#{$size} { padding-top: $value; }
+  .pr-#{$size} { padding-right: $value; }
+  .pb-#{$size} { padding-bottom: $value; }
+  .pl-#{$size} { padding-left: $value; }
+  .px-#{$size} { padding-left: $value; padding-right: $value; }
+  .py-#{$size} { padding-top: $value; padding-bottom: $value; }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:m-#{$size} { margin: $value; }
+      .#{$breakpoint-name}\:mt-#{$size} { margin-top: $value; }
+      .#{$breakpoint-name}\:mr-#{$size} { margin-right: $value; }
+      .#{$breakpoint-name}\:mb-#{$size} { margin-bottom: $value; }
+      .#{$breakpoint-name}\:ml-#{$size} { margin-left: $value; }
+      .#{$breakpoint-name}\:mx-#{$size} { margin-left: $value; margin-right: $value; }
+      .#{$breakpoint-name}\:my-#{$size} { margin-top: $value; margin-bottom: $value; }
+
+      .#{$breakpoint-name}\:p-#{$size} { padding: $value; }
+      .#{$breakpoint-name}\:pt-#{$size} { padding-top: $value; }
+      .#{$breakpoint-name}\:pr-#{$size} { padding-right: $value; }
+      .#{$breakpoint-name}\:pb-#{$size} { padding-bottom: $value; }
+      .#{$breakpoint-name}\:pl-#{$size} { padding-left: $value; }
+      .#{$breakpoint-name}\:px-#{$size} { padding-left: $value; padding-right: $value; }
+      .#{$breakpoint-name}\:py-#{$size} { padding-top: $value; padding-bottom: $value; }
+    }
+  }
+}
+
+$length: (
+  full: 100%,
+  screen: 100vw,
+  auto: auto,
+  1\/2: 50%,
+  1\/3: 33.333333%,
+  2\/3: 66.666667%,
+  1\/4: 25%,
+  3\/4: 75%,
+);
+
+@each $name, $value in $length {
+  .w-#{$name} {
+    width: $value;
+  }
+
+  .h-#{$name} {
+    height: $value;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:w-#{$name} {
+        width: $value;
+      }
+
+      .#{$breakpoint-name}\:h-#{$name} {
+        height: $value;
+      }
+    }
+  }
+}
+
+@each $breakpoint-name, $breakpoint-value in $breakpoints {
+  @include respond-to($breakpoint-name) {
+    .#{$breakpoint-name}\:hidden {
+      display: none;
+    }
+
+    .#{$breakpoint-name}\:visible {
+      visibility: visible;
+    }
+
+    .#{$breakpoint-name}\:block {
+      display: block;
+    }
+  }
+}
+
+
