@@ -99,6 +99,13 @@ $text-presets: (
   ),
 );
 
+$breakpoints: (
+  xs: 0,
+  sm: 375px,
+  md: 768px,
+  lg: 1440px,
+) !default;
+
 @import "breakpoint";
 @import "display";
 @import "colors";
@@ -108,6 +115,84 @@ $text-presets: (
 
 .border-none {
   border-width: 0;
+}
+
+.card-container {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: 1fr;
+
+  @include respond-to('xs') {
+    grid-template-columns: 1fr;
+  }
+
+  @include respond-to('sm') {
+    grid-template-columns: 1fr;
+  }
+
+  @include respond-to('md') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to('lg') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  &.order-1 {
+    @include respond-to('md') {
+      grid-column: 1 / -1; // 佔滿整行
+    }
+
+    @include respond-to('lg') {
+      grid-column: 1 / span 2;
+      grid-row: 1 / span 1;
+    }
+  }
+
+  &.order-2 {
+    @include respond-to('md') {
+      grid-column: span 1
+    }
+
+    @include respond-to('lg') {
+      grid-column: 3 / span 1;
+      grid-row: 1 / span 1;
+    }
+  }
+
+  &.order-3 {
+    @include respond-to('md') {
+      grid-column: span 1
+    }
+    @include respond-to('lg') {
+      grid-column: 1 / span 1;
+      grid-row: 2 / span 1;
+    }
+  }
+
+  &.order-4 {
+    @include respond-to('md') {
+      grid-column: 1 / -1
+    }
+
+    @include respond-to('lg') {
+      grid-column: 2 / span 2;
+      grid-row: 2 / span 1;
+    }
+  }
+
+  &.order-5 {
+    @include respond-to('md') {
+      grid-column: 1 / -1
+    }
+
+    @include respond-to('lg') {
+      grid-column: span 1;
+      grid-row: 1 / span 2;
+    }
+  }
 }
 
 .card {

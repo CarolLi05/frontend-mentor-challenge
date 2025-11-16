@@ -1,17 +1,18 @@
 @use "sass:map";
 
-$breakpoints: (
-  xs: 0,
-  sm: 375px,
-  md: 768px,
-  lg: 1440px,
-) !default;
-
 // Breakpoint Mixin
 @mixin respond-to($breakpoint) {
   @if map.has-key($breakpoints, $breakpoint) {
-    @media (min-width: map.get($breakpoints, $breakpoint)) {
+    $breakpoint-value: map.get($breakpoints, $breakpoint);
+
+    @if $breakpoint == 'xs' {
       @content;
+    } @else if $breakpoint-value == 0 {
+      @content;
+    } @else {
+      @media (min-width: $breakpoint-value) {
+        @content;
+      }
     }
   } @else {
     @warn "找不到斷點: #{$breakpoint}. 可用的斷點有: #{map.keys($breakpoints)}";
