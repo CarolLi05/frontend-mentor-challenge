@@ -1910,6 +1910,18 @@
   border-color: #19202D;
 }
 
+.text-grey-50 {
+  color: #F6F5F6;
+}
+
+.bg-grey-50 {
+  background-color: #F6F5F6;
+}
+
+.border-grey-50 {
+  border-color: #F6F5F6;
+}
+
 .text-grey-100 {
   color: #E7EAEE;
 }

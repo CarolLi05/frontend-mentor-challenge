@@ -391,7 +391,6 @@ $text-aligns: (left, center, right, justify);
 }
 
 
-
 // Color
 @each $name, $value in $colors {
   .text-#{$name} {
