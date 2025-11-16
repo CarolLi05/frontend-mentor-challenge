@@ -68,6 +68,7 @@ $spacers: (
   10: $spacer * 2.5,  // 40px
   35:  35px,
   61:  61px,
+  73:  73px,
   161: 161px
 ) !default;
 
@@ -105,14 +106,53 @@ $text-presets: (
 @import "spacing";
 @import "reset";
 
+.border-none {
+  border-width: 0;
+}
 
 .card {
-  box-shadow: 40 60 50 -47 rgba($grey-500, 0.24);
+  box-shadow: 40px 60px 50px -47px rgba($grey-500, 0.24);
   border-radius: 0.25rem;
+  padding: 32px;
 
-  &.-img {
+  &.purple {
+    background-color: color(purple-500);
+  }
+  &.grey {
+    background-color: color(grey-500);
+  }
+  &.dark-blue {
+    background-color: color(dark-blue);
+  }
+  &.white {
+    background-color: $white;
+  }
+}
+
+.card-img {
+  margin-right: 17px;
+
+  img {
     width: 28px;
     height: 28px;
-    border: 2px solid ;
+    border-width: 2px;
+    border-style: solid;
+    border-radius: 100%;
+  }
+
+  &.purple {
+    img {
+      border-color: color(purple-300);
+    }
+  }
+  &.dark-blue {
+    img {
+      border-color: color(purple-500);
+    }
+  }
+  &.grey, &.white {
+    img {
+      border-color: transparent;
+    }
   }
 }
