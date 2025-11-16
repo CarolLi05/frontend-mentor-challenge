@@ -1,0 +1,43 @@
+@use "sass:map";
+
+// Typography
+@each $preset, $properties in $text-presets {
+  .text-preset-#{$preset} {
+    font-family: $font-family;
+    font-size: map.get($properties, font-size);
+    line-height: map.get($properties, line-height);
+    font-weight: map.get($properties, font-weight);
+    letter-spacing: map.get($properties, letter-spacing);
+    font-style: $font-style;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:text-preset-#{$preset} {
+        font-family: $font-family;
+        font-size: map.get($properties, font-size);
+        line-height: map.get($properties, line-height);
+        font-weight: map.get($properties, font-weight);
+        letter-spacing: map.get($properties, letter-spacing);
+        font-style: $font-style;
+      }
+    }
+  }
+}
+
+// Text
+$text-aligns: (left, center, right, justify);
+
+@each $align in $text-aligns {
+  .text-#{$align} {
+    text-align: $align;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:text-#{$align} {
+        text-align: $align;
+      }
+    }
+  }
+}

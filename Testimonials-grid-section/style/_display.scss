@@ -1,0 +1,216 @@
+$displays: (
+  flex,
+  inline-flex,
+  grid,
+  inline-grid,
+  block,
+  inline-block,
+  inline,
+  none,
+);
+
+@each $display in $displays {
+  .#{$display} {
+    display: $display;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:#{$display} {
+        display: $display;
+      }
+    }
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.visible {
+  visibility: visible;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+// Flexbox Direction
+$flex-directions: (
+  row: row,
+  row-reverse: row-reverse,
+  col: column,
+  col-reverse: column-reverse,
+);
+
+@each $name, $value in $flex-directions {
+  .flex-#{$name} {
+    flex-direction: $value;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:flex-#{$name} {
+        flex-direction: $value;
+      }
+    }
+  }
+}
+
+$justify-content-values: (
+  start: flex-start,
+  end: flex-end,
+  center: center,
+  between: space-between,
+  around: space-around,
+  evenly: space-evenly,
+);
+
+@each $name, $value in $justify-content-values {
+  .justify-#{$name} {
+    justify-content: $value;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:justify-#{$name} {
+        justify-content: $value;
+      }
+    }
+  }
+}
+
+// Align Items
+$align-items-values: (
+  start: flex-start,
+  end: flex-end,
+  center: center,
+  baseline: baseline,
+  stretch: stretch,
+);
+
+@each $name, $value in $align-items-values {
+  .items-#{$name} {
+    align-items: $value;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:items-#{$name} {
+        align-items: $value;
+      }
+    }
+  }
+}
+
+// Flex Wrap
+$flex-wraps: (
+  wrap: wrap,
+  wrap-reverse: wrap-reverse,
+  nowrap: nowrap,
+);
+
+@each $name, $value in $flex-wraps {
+  .flex-#{$name} {
+    flex-wrap: $value;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:flex-#{$name} {
+        flex-wrap: $value;
+      }
+    }
+  }
+}
+
+
+// Grid Columns
+$grid-cols: (1, 2, 3, 4, 5, 6, 12);
+
+@each $cols in $grid-cols {
+  .grid-cols-#{$cols} {
+    grid-template-columns: repeat($cols, minmax(0, 1fr));
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:grid-cols-#{$cols} {
+        grid-template-columns: repeat($cols, minmax(0, 1fr));
+      }
+    }
+  }
+}
+
+.grid-cols-none {
+  grid-template-columns: none;
+}
+
+@each $breakpoint-name, $breakpoint-value in $breakpoints {
+  @include respond-to($breakpoint-name) {
+    .#{$breakpoint-name}\:grid-cols-none {
+      grid-template-columns: none;
+    }
+  }
+}
+
+
+// Grid Column Span Classes (響應式)
+$col-spans: (1, 2, 3, 4, 5, 6, 12);
+
+@each $span in $col-spans {
+  .col-span-#{$span} {
+    grid-column: span $span / span $span;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:col-span-#{$span} {
+        grid-column: span $span / span $span;
+      }
+    }
+  }
+}
+
+.col-span-full {
+  grid-column: 1 / -1;
+}
+
+@each $breakpoint-name, $breakpoint-value in $breakpoints {
+  @include respond-to($breakpoint-name) {
+    .#{$breakpoint-name}\:col-span-full {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+// 8. Gap Classes (響應式)
+@each $size, $value in $spacers {
+  .gap-#{$size} {
+    gap: $value;
+  }
+
+  .gap-x-#{$size} {
+    column-gap: $value;
+  }
+
+  .gap-y-#{$size} {
+    row-gap: $value;
+  }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:gap-#{$size} {
+        gap: $value;
+      }
+
+      .#{$breakpoint-name}\:gap-x-#{$size} {
+        column-gap: $value;
+      }
+
+      .#{$breakpoint-name}\:gap-y-#{$size} {
+        row-gap: $value;
+      }
+    }
+  }
+}

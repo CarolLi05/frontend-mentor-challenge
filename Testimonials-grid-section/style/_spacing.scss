@@ -1,0 +1,43 @@
+@use "sass:map";
+
+@function spacing($size) {
+  @return map.get($spacers, $size);
+}
+
+@each $size, $value in $spacers {
+  .m-#{$size} { margin: $value; }
+  .mt-#{$size} { margin-top: $value; }
+  .mr-#{$size} { margin-right: $value; }
+  .mb-#{$size} { margin-bottom: $value; }
+  .ml-#{$size} { margin-left: $value; }
+  .mx-#{$size} { margin-left: $value; margin-right: $value; }
+  .my-#{$size} { margin-top: $value; margin-bottom: $value; }
+
+  .p-#{$size} { padding: $value; }
+  .pt-#{$size} { padding-top: $value; }
+  .pr-#{$size} { padding-right: $value; }
+  .pb-#{$size} { padding-bottom: $value; }
+  .pl-#{$size} { padding-left: $value; }
+  .px-#{$size} { padding-left: $value; padding-right: $value; }
+  .py-#{$size} { padding-top: $value; padding-bottom: $value; }
+
+  @each $breakpoint-name, $breakpoint-value in $breakpoints {
+    @include respond-to($breakpoint-name) {
+      .#{$breakpoint-name}\:m-#{$size} { margin: $value; }
+      .#{$breakpoint-name}\:mt-#{$size} { margin-top: $value; }
+      .#{$breakpoint-name}\:mr-#{$size} { margin-right: $value; }
+      .#{$breakpoint-name}\:mb-#{$size} { margin-bottom: $value; }
+      .#{$breakpoint-name}\:ml-#{$size} { margin-left: $value; }
+      .#{$breakpoint-name}\:mx-#{$size} { margin-left: $value; margin-right: $value; }
+      .#{$breakpoint-name}\:my-#{$size} { margin-top: $value; margin-bottom: $value; }
+
+      .#{$breakpoint-name}\:p-#{$size} { padding: $value; }
+      .#{$breakpoint-name}\:pt-#{$size} { padding-top: $value; }
+      .#{$breakpoint-name}\:pr-#{$size} { padding-right: $value; }
+      .#{$breakpoint-name}\:pb-#{$size} { padding-bottom: $value; }
+      .#{$breakpoint-name}\:pl-#{$size} { padding-left: $value; }
+      .#{$breakpoint-name}\:px-#{$size} { padding-left: $value; padding-right: $value; }
+      .#{$breakpoint-name}\:py-#{$size} { padding-top: $value; padding-bottom: $value; }
+    }
+  }
+}

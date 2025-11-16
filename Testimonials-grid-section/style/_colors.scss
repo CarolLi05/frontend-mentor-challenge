@@ -1,0 +1,19 @@
+@use "sass:map";
+
+@function color($color-name) {
+  @return map.get($colors, $color-name);
+}
+
+@each $name, $value in $colors {
+  .text-#{$name} {
+    color: $value;
+  }
+
+  .bg-#{$name} {
+    background-color: $value;
+  }
+
+  .border-#{$name} {
+    border-color: $value;
+  }
+}
