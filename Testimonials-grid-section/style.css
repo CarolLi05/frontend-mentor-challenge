@@ -1,0 +1,136 @@
+:root {
+  --black:      #121212;
+  --white:      #FFFFFF;
+  --dark-blue:  #19202D;
+  --grey-50:    #F6F5F6;
+  --grey-100:   #E7EAEE;
+  --grey-200:   #CFCFCF;
+  --grey-400:   #676D7E;
+  --grey-500:   #48556A;
+  --purple-50:  #EDE4FF;
+  --purple-300: #A775F1;
+  --purple-500: #733FC8;
+
+  --base-font-size: 16px;
+
+  --font-size-20: 20px;
+  --font-size-13: 13px;
+  --font-size-11: 11px;
+
+  --line-height-110: 1.1;
+  --line-height-120: 1.2;
+  --line-height-140: 1.4;
+
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --letter-spacing-0: 0px;
+
+  --breakpoints-xs: 0px;
+  --breakpoints-sm: 375px;
+  --breakpoints-md: 786px;
+  --breakpoints-lg: 1440px;
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--base-font-size);
+}
+
+body {
+  font-family: "Barlow Semi Condensed", sans-serif;
+  line-height: 1.5;
+  color: var(--black);
+  background-color: var(--white);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+
+  /*讓字體渲染更平滑*/
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  font-family: inherit; /* 確保所有元素都繼承 font-family */
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+}
+
+.wrapper {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--grey-50);
+  padding: 35px 73px;
+}
+
+.text-presets-1 {
+  font-size: var(--font-size-20);
+  line-height: var(--line-height-120);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-0);
+}
+
+.text-presets-2 {
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-110);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-0);
+}
+
+.text-presets-3 {
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-140);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-0);
+}
+
+.text-presets-4 {
+  font-size: var(--font-size-11);
+  line-height: var(--line-height-110);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-0);
+}
+
+.card-container {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: 1fr;
+
+  /*@media (min-width: 786px) and (max-width: 1440px) {*/
+  /*  grid-template-columns: repeat(2, 1fr);*/
+  /*}*/
+
+  /*@media (min-width: 1440px) {*/
+  /*  grid-template-columns: repeat(4, 1fr);*/
+  /*}*/
+}
+
+@media (min-width: 786px) and (max-width: 1440px) {
+  .card-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

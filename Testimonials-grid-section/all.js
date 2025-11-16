@@ -12,13 +12,19 @@ const imgBorderColor = (theme) => {
   }
 }
 
-Cards.forEach((card) => {
+Cards.forEach((card, index) => {
   const cardWrapper = document.createElement("div");
-  cardWrapper.classList.add("card", `${card.theme}`);
+  cardWrapper.classList.add("card", `${card.theme}`, `order-${index + 1}`);
   cardWrapper.setAttribute("data-id", `card-${card.name}`);
 
   cardWrapper.innerHTML = `
-    <div class="flex flex-col gap-4">
+    <div class="quotation-icon">
+      <img src="${card.iconImageUrl}" alt="quote">
+    </div>
+    <div class="
+      flex flex-col gap-4
+      ${card.theme === "purple" ? "relative" : ""}
+    ">
       <div class="flex">
         <div class="
           card-img
@@ -27,7 +33,7 @@ Cards.forEach((card) => {
         ">      
           <img
             alt="${card.name}"
-            src="${card.imageUrl}"
+            src="${card.userImageUrl}"
           >
         </div>
         <div class="flex flex-col">

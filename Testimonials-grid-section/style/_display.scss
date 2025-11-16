@@ -35,6 +35,22 @@ $displays: (
   visibility: hidden;
 }
 
+@each $breakpoint-name, $breakpoint-value in $breakpoints {
+  @include respond-to($breakpoint-name) {
+    .#{$breakpoint-name}\:hidden {
+      display: none;
+    }
+
+    .#{$breakpoint-name}\:visible {
+      visibility: visible;
+    }
+
+    .#{$breakpoint-name}\:block {
+      display: block;
+    }
+  }
+}
+
 // Flexbox Direction
 $flex-directions: (
   row: row,
