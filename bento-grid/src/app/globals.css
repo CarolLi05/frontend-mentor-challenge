@@ -9,6 +9,10 @@
   --color-yellow-100: #F9EEE2;
   --color-yellow-500: #FFCC6A;
   --color-black:      #121212;
+
+  --breakpoints-sm: 375px;
+  --breakpoints-md: 768px;
+  --breakpoints-lg: 1440px;
 }
 
 @theme inline {
@@ -21,6 +25,10 @@
   --color-yellow-100: var(--color-yellow-100);
   --color-yellow-500: var(--color-yellow-500);
   --color-black:      var(--color-black);
+
+  --breakpoints-sm: var(--breakpoints-sm);
+  --breakpoints-md: var(--breakpoints-md);
+  --breakpoints-lg: var(--breakpoints-lg);
 }
 
 @media (prefers-color-scheme: dark) {
