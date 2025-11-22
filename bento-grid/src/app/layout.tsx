@@ -1,23 +1,13 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, DM_Sans } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const dm_sans = DM_Sans({
+  weight: ['400', '500'],
+  variable: "--font-dm-sans",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// const dmSans = DM_Sans({
-//   weight: ['400', '500', '700'],
-//   variable: "--font-dm-sans",
-//   subsets: ["latin"],
-// })
+})
 
 export const metadata: Metadata = {
   title: "Bento Grid",
@@ -32,7 +22,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${dm_sans.variable} antialiased`}
       >
         {children}
       </body>
