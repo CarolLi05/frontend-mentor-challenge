@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import Card1 from "@/components/Cards/Card1";
 import Card2 from "@/components/Cards/Card2";
+import Card3 from "@/components/Cards/Card3";
 
 export default function Home() {
   return (
@@ -9,6 +10,7 @@ export default function Home() {
     )}>
       <Card1 />
       <Card2 />
+      <Card3 />
     </div>
   );
 }
