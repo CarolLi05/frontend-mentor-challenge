@@ -4,7 +4,9 @@ import clsx from "clsx";
 
 export default function Home() {
   return (
-    <div className={"grid"}>
+    <div className={clsx(
+      "grid gap-8"
+    )}>
       <Card className={clsx(
         "justify-center items-center",
         "bg-purple-500",
@@ -27,6 +29,30 @@ export default function Home() {
           className={"mb-2"}
         />
         <p className={"text-preset-4"}>Over 4,000 5-star reviews</p>
+      </Card>
+      <Card className={clsx(
+        "justify-center items-center",
+        "bg-white",
+        "p-4 md:p-6",
+        "overflow-clip"
+      )}>
+        <div className={clsx(
+          "flex justify-center items-center",
+          "mb-4 md:mb-[54.46px] lg:mb-[20.46px]"
+        )}>
+          <Image
+            src={"/images/illustration-multiple-platforms.webp"}
+            alt={"multiple-platforms"}
+            width={316.08}
+            height={66.54}
+          />
+        </div>
+          <p className={clsx(
+            "text-preset-3",
+            "md:mr-24 lg:mr-0",
+          )}>
+            Manage multiple accounts and platforms.
+          </p>
       </Card>
     </div>
   );
