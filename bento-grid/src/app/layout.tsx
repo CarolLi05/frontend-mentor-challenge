@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import "./globals.css";
+import clsx from "clsx";
 
 const dm_sans = DM_Sans({
   weight: ['400', '500'],
@@ -22,7 +23,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${dm_sans.variable} antialiased`}
+        className={clsx(
+          dm_sans.variable,
+          "antialiased",
+          "bg-grey-50",
+          "pt-8 pb-10 px-4",
+          "md:py-[3.25rem] md:px-10",
+          "lg:py-[83px] lg:px-40"
+        )}
       >
         {children}
       </body>
