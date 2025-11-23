@@ -3,14 +3,17 @@ import Image from "next/image";
 import clsx from "clsx";
 import Card from "@/components/Card";
 
-const Card2: React.FC = () => {
+const Card2: React.FC<{className?: string}> = ({
+  className
+}) => {
   return (
     <Card className={clsx(
       "justify-center items-center",
       "md:justify-start items-start",
       "bg-white",
       "p-4 md:p-6",
-      "overflow-clip"
+      "overflow-clip",
+      className
     )}>
       <div className={clsx(
         "self-end",

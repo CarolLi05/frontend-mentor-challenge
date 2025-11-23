@@ -3,14 +3,17 @@ import Card from "@/components/Card";
 import clsx from "clsx";
 import Image from "next/image";
 
-const Card3: React.FC = () => {
+const Card3: React.FC<{className?: string}> = ({
+  className
+}) => {
   return (
     <Card className={clsx(
       "bg-yellow-500",
       "pt-4 px-4",
       "md:pt-6 md:pl-6 md:pr-[53px]",
       "lg:p-6",
-      "overflow-clip"
+      "overflow-clip",
+      className
     )}>
       <p className={"text-preset-3"}>Maintain a consistent posting schedule.</p>
       <div className={clsx(

@@ -3,7 +3,9 @@ import Card from "@/components/Card";
 import clsx from "clsx";
 import Image from "next/image";
 
-const Card5: React.FC = () => {
+const Card5: React.FC<{className?: string}> = ({
+  className
+}) => {
   return (
     <Card className={clsx(
       "gap-10 lg:gap-[11.32px]",
@@ -12,7 +14,8 @@ const Card5: React.FC = () => {
       "md:flex-row md:px-[81.66px] py-[22.89px]",
       "lg:px-6",
       "bg-purple-500",
-      "text-white"
+      "text-white",
+      className
     )}>
       <Image
         src={"/images/illustration-grow-followers.webp"}

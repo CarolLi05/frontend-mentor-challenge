@@ -3,7 +3,9 @@ import Image from "next/image";
 import clsx from "clsx";
 import Card from "@/components/Card";
 
-const Card1: React.FC = () => {
+const Card1: React.FC<{className?: string}> = ({
+  className
+}) => {
   return (
     <Card className={clsx(
       "justify-center items-center",
@@ -12,6 +14,7 @@ const Card1: React.FC = () => {
       "px-8 py-10",
       "md:px-[76px] md:py-[72px]",
       "lg:px-[62px] md:py-8",
+      className
     )}>
       <p className={"text-preset-1 mb-6"}>
         Social Media
