@@ -5,6 +5,7 @@ import Card3 from "@/components/Cards/Card3";
 import Card4 from "@/components/Cards/Card4";
 import Card5 from "@/components/Cards/Card5";
 import Card6 from "@/components/Cards/Card6";
+import Card7 from "@/components/Cards/Card7";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <Card4 />
       <Card5 />
       <Card6 />
+      <Card7 />
     </div>
   );
 }
