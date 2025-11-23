@@ -6,7 +6,6 @@ interface CardProps extends PropsWithChildren{
   className?: string;
 }
 
-
 const Card: React.FC<CardProps> = ({
   children,
   className
